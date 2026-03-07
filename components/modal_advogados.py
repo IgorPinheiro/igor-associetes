@@ -33,7 +33,7 @@ layout = dbc.Modal([
 # Tabela com os advogados da empresa
 @app.callback(
 Output('table_lawyer', 'children'),
-Input('store_lawyer', 'data')
+Input('store_adv', 'data')
 )
 def table(data):
    

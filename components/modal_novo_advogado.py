@@ -55,8 +55,8 @@ layout = dbc.Modal([
 def new_lawyer(n_save, dataset, name, oab, cpf):
     erro = []
     style= {}
-    error_style = {'margin-bottom': '15px', 'color': 'red', 'text-shadow': '2px 2px 8px #000000'}
-    success_style = {'margin-bottom': '15px', 'color': 'green', 'text-shadow': '2px 2px 8px #000000'}
+    error_style = {'margin-bottom': '15px', 'color': 'red'}
+    success_style = {'margin-bottom': '15px', 'color': 'green'}
     
     if n_save:
         

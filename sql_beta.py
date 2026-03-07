@@ -6,7 +6,7 @@ conn = sqlite3.connect('igor_associates_database.db')
 c = conn.cursor() # Cursor para executar comandos SQL
 
 # criando a tabela processos
-c.execute('''CREATE TABLE IF NOT EXISTS processos (
+c.execute("""CREATE TABLE IF NOT EXISTS processos (
     'No Processo' number,
     Empresa text,
     Tipo text,
@@ -21,13 +21,13 @@ c.execute('''CREATE TABLE IF NOT EXISTS processos (
     Advogado text,
     Cliente text,
     'Cpf Cliente' number,
-    Descricao text)''')
+    Descricao text)""")
 
 # criando a tabela advogados
-c.execute('''CREATE TABLE IF NOT EXISTS advogados (
+c.execute("""CREATE TABLE IF NOT EXISTS advogados (
     Advogado text,
     Oab number,
-    Cpf number)''')
+    Cpf number)""")
 
 # Selecionando a tabela toda de advogados e processos
 df_adv = pd.read_sql('SELECT * FROM advogados', conn)
