@@ -3,6 +3,7 @@ from dash import html, dcc, Input, Output, State
 import dash_bootstrap_components as dbc
 import pandas as pd
 import sqlite3
+from sql_beta import df_adv, df_proc
 
 # import from folders
 from app import *
@@ -17,8 +18,8 @@ app.layout = dbc.Container([
     # Store e Location 
     dcc.Location(id='url'),                        # Componente que gerencia a URL para navegação de páginas no Dash
     dcc.Store(id='store_intermediate', data={}),   # Armazena dados intermediários a serem compartilhados entre callbacks
-    dcc.Store(id='store_adv', data={}),            # Armazena dados avançados para uso em callbacks ou páginas diferentes
-    dcc.Store(id='store_proc', data={}),          # (Possível erro de digitação no nome) Armazena dados processados ao longo do app
+    dcc.Store(id='store_adv', data=df_adv.to_dict('records')), # Armazena dados avançados para uso em callbacks ou páginas diferentes
+    dcc.Store(id='store_proc', data=df_proc.to_dict('records')), # (Possível erro de digitação no nome) Armazena dados processados ao longo do app
     html.Div(id='div_phantom'),  # Esta div serve como placeholder invisível para armazenar estados ou servir de destino para callbacks sem exibir conteúdo na interface.
     
 
@@ -69,7 +70,15 @@ def update_file(adv_data, proc_data):
     
     # Fill with sql query.
     
+    conn = sqlite3.connect('igor_associates_database.db')
+    
+    df_adv_aux.to_sql('advogados', conn, if_exists='replace' ,index=False)   # Salva os dados do DataFrame df_adv_aux na tabela 'advogados', substituindo-a se já existir, sem incluir o índice como coluna
+    conn.commit()   # Confirma e salva as alterações feitas na conexão com o banco de dados
+    df_proc_aux.to_sql('processos', conn, if_exists='replace', index=False)  # Salva os dados do DataFrame df_proc_aux na tabela 'processos', substituindo-a se já existir, sem incluir o índice como coluna
+    conn.commit()   # Confirma e salva as alterações feitas na conexão com o banco de dados
+    conn.close()    # Encerra a conexão com o banco de dados
     return []
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=3000, debug=True)
